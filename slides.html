@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>エージェント実行戦略まとめ</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/theme/white.css">
+
+    <style>
+        .reveal {
+            font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, "Segoe UI", sans-serif;
+            background: #fafafa;
+        }
+
+        .reveal h1 {
+            color: #1a1a1a;
+            font-weight: 300;
+            font-size: 2.2em;
+            margin-bottom: 0.5em;
+        }
+
+        .reveal h2 {
+            color: #333;
+            font-weight: 400;
+            font-size: 1.6em;
+            margin-bottom: 0.8em;
+        }
+
+        .reveal h3 {
+            color: #555;
+            font-weight: 400;
+            font-size: 1.2em;
+        }
+
+        .reveal .slides section {
+            text-align: left;
+            font-size: 0.8em;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .strategy-card {
+            background: white;
+            padding: 16px 20px;
+            border-radius: 6px;
+            margin: 12px 0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            border-left: 3px solid #1892e5;
+        }
+
+        .strategy-title {
+            color: #2d3436;
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .strategy-content {
+            font-size: 0.85em;
+            line-height: 1.5;
+            color: #636e72;
+        }
+
+        .strategy-content ul {
+            margin: 8px 0;
+            padding-left: 18px;
+        }
+
+        .strategy-content li {
+            margin-bottom: 4px;
+        }
+
+        .strategy-content p {
+            margin: 8px 0 0 0;
+            font-weight: 500;
+            color: #2d3436;
+        }
+
+        .summary-table {
+            font-size: 0.65em;
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .summary-table th {
+            background: #1892e5;
+            color: white;
+            padding: 8px 10px;
+            font-weight: 500;
+        }
+
+        .summary-table td {
+            padding: 6px 10px;
+            border-bottom: 1px solid #ddd;
+            background: white;
+        }
+
+        .summary-table tr:nth-child(even) td {
+            background: #f8f9fa;
+        }
+
+        .basic-strategies {
+            border-left-color: #00b894;
+        }
+
+        .advanced-strategies {
+            border-left-color: #e17055;
+        }
+
+        .section-header {
+            background: #1892e5;
+            color: white;
+            padding: 24px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 16px auto;
+            font-weight: 300;
+            align-self: center;
+        }
+
+        .section-header h2 {
+            color: white;
+            margin: 0;
+        }
+
+        .reveal .progress {
+            color: #1892e5;
+        }
+
+        .reveal .controls {
+            color: #1892e5;
+        }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+            <!-- タイトルスライド -->
+            <section style="text-align: center;">
+                <h1>エージェント実行戦略まとめ</h1>
+                <p>AIエージェントの12の実行パターンと戦略</p>
+            </section>
+
+            <!-- 概要スライド -->
+            <section>
+                <h2>概要</h2>
+                <div class="strategy-card">
+                    <p>本プレゼンテーションでは、AIエージェントシステムにおける実行戦略を以下の2つのカテゴリに分けて説明します：</p>
+                    <ul>
+                        <li><strong>基本的な戦略</strong>（4つ）- シンプルで実装しやすい基礎的なパターン</li>
+                        <li><strong>拡張的な戦略</strong>（8つ）- より高度で複雑なユースケースに対応</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 基本戦略セクション -->
+            <section>
+                <div class="section-header">
+                    <h2>基本的な戦略</h2>
+                </div>
+            </section>
+
+            <!-- Simple戦略 -->
+            <section>
+                <div class="strategy-card basic-strategies">
+                    <div class="strategy-title">1. simple</div>
+                    <div class="strategy-content">
+                        <ul>
+                            <li>単一のエージェントとして動作</li>
+                            <li>外部ツールは呼び出せるが、他のエージェントを管理したりはしない</li>
+                            <li>シンプルなタスク向け</li>
+                        </ul>
+                        <p><strong>ユースケース：</strong> 小規模タスク、単純な問い合わせ対応</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dispatcher戦略 -->
+            <section>
+                <div class="strategy-card basic-strategies">
+                    <div class="strategy-title">2. dispatcher</div>
+                    <div class="strategy-content">
+                        <ul>
+                            <li>ユーザーの入力を分析し、どのエージェント／ツールを使うか選択</li>
+                            <li>司令塔・マネージャー型</li>
+                            <li>例: root_agent が tech_agent / market_agent / social_agent に必要なものだけ依頼</li>
+                        </ul>
+                        <p><strong>ユースケース：</strong> 司令塔・マネージャー機能が必要な場合</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Parallel戦略 -->
+            <section>
+                <div class="strategy-card basic-strategies">
+                    <div class="strategy-title">3. parallel</div>
+                    <div class="strategy-content">
+                        <ul>
+                            <li>複数のエージェントを同時に実行</li>
+                            <li>結果が揃ったら統合してユーザーに返す</li>
+                            <li>高速に多視点の分析が必要なときに有効</li>
+                        </ul>
+                        <p><strong>ユースケース：</strong> 高速・多視点分析、複数の観点からの評価</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Self Critic戦略 -->
+            <section>
+                <div class="strategy-card basic-strategies">
+                    <div class="strategy-title">4. self_critic</div>
+                    <div class="strategy-content">
+                        <ul>
+                            <li>自分自身（または critic agent）が出力を批評・検証</li>
+                            <li>改善を繰り返して精度を高める</li>
+                            <li>高品質な最終応答が必要な場合に有効</li>
+                        </ul>
+                        <p><strong>ユースケース：</strong> 高品質回答が求められるタスク</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 拡張戦略セクション -->
+            <section>
+                <div class="section-header">
+                    <h2>拡張的な戦略</h2>
+                </div>
+            </section>
+
+            <!-- Sequential戦略 -->
+            <section>
+                <div class="strategy-card advanced-strategies">
+                    <div class="strategy-title">5. sequential（逐次依存型）</div>
+                    <div class="strategy-content">
+                        <ul>
+                            <li>複数エージェントを順に呼び、前の出力を次に渡す</li>
+                            <li>強い依存関係があるタスクに有効</li>
+                        </ul>
+                        <p><strong>ユースケース：</strong> 依存関係の強い分析、パイプライン処理</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Iterative Refinement戦略 -->
+            <section>
+                <div class="strategy-card advanced-strategies">
+                    <div class="strategy-title">6. iterative refinement（反復精緻化型）</div>
+                    <div class="strategy-content">
+                        <ul>
+                            <li>応答を生成 → 評価 → 修正を複数回繰り返す</li>
+                            <li>self_critic の強化版</li>
+                        </ul>
+                        <p><strong>ユースケース：</strong> 精緻化が必要な応答、品質向上のための反復処理</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Hierarchical戦略 -->
+            <section>
+                <div class="strategy-card advanced-strategies">
+                    <div class="strategy-title">7. hierarchical（階層型）</div>
+                    <div class="strategy-content">
+                        <ul>
+                            <li>階層構造で管理：root → 子 → 孫エージェント</li>
+                            <li>大規模・複雑な問題に対応</li>
+                        </ul>
+                        <p><strong>ユースケース：</strong> 大規模・複雑タスク、組織的な問題解決</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dynamic Selection戦略 -->
+            <section>
+                <div class="strategy-card advanced-strategies">
+                    <div class="strategy-title">8. dynamic selection（動的選択型）</div>
+                    <div class="strategy-content">
+                        <ul>
+                            <li>必要に応じてどのエージェントを呼ぶかを実行中に判断</li>
+                            <li>無駄な呼び出しを避け、柔軟に対応</li>
+                        </ul>
+                        <p><strong>ユースケース：</strong> 無駄の削減、状況に応じた柔軟な対応</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Committee/Ensemble戦略 -->
+            <section>
+                <div class="strategy-card advanced-strategies">
+                    <div class="strategy-title">9. committee / ensemble（委員会型）</div>
+                    <div class="strategy-content">
+                        <ul>
+                            <li>複数エージェントが独立に答えを出す</li>
+                            <li>最終結果は投票や加重平均で決定</li>
+                            <li>多視点のバランスを取りたいときに有効</li>
+                        </ul>
+                        <p><strong>ユースケース：</strong> 多視点のバランス、合議制による意思決定</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Fallback/Cascading戦略 -->
+            <section>
+                <div class="strategy-card advanced-strategies">
+                    <div class="strategy-title">10. fallback / cascading（段階的フォールバック型）</div>
+                    <div class="strategy-content">
+                        <ul>
+                            <li>まず軽量エージェントに問い合わせ、十分でなければ強力なエージェントにエスカレーション</li>
+                            <li>コスト最適化に有効</li>
+                        </ul>
+                        <p><strong>ユースケース：</strong> コスト最適化、段階的な処理能力の向上</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Budgeted/Cost-aware戦略 -->
+            <section>
+                <div class="strategy-card advanced-strategies">
+                    <div class="strategy-title">11. budgeted / cost-aware（コスト意識型）</div>
+                    <div class="strategy-content">
+                        <ul>
+                            <li>APIコストや実行時間の制約を考慮し、エージェント選択を調整</li>
+                            <li>リソース制約下での運用向き</li>
+                        </ul>
+                        <p><strong>ユースケース：</strong> リソース制限下での運用、予算管理</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Parallel with Pruning戦略 -->
+            <section>
+                <div class="strategy-card advanced-strategies">
+                    <div class="strategy-title">12. parallel with pruning（並列＋剪定型）</div>
+                    <div class="strategy-content">
+                        <ul>
+                            <li>複数エージェントを並列実行し、有望な結果だけを残してさらに深掘り</li>
+                            <li>効率的に探索を進めたい場合に有効</li>
+                        </ul>
+                        <p><strong>ユースケース：</strong> 探索効率化、最適解の効率的発見</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- まとめ表 -->
+            <section>
+                <h2>戦略まとめ表</h2>
+                <table class="summary-table">
+                    <thead>
+                        <tr>
+                            <th>戦略名</th>
+                            <th>特徴</th>
+                            <th>ユースケース</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>simple</td><td>単一エージェント</td><td>小規模タスク</td></tr>
+                        <tr><td>dispatcher</td><td>必要に応じて呼び分け</td><td>司令塔・マネージャー</td></tr>
+                        <tr><td>parallel</td><td>複数を同時実行</td><td>高速・多視点分析</td></tr>
+                        <tr><td>self_critic</td><td>出力を自己評価・改善</td><td>高品質回答</td></tr>
+                        <tr><td>sequential</td><td>順番に呼び出す</td><td>依存関係の強い分析</td></tr>
+                        <tr><td>iterative refinement</td><td>反復的に改善</td><td>精緻化が必要な応答</td></tr>
+                        <tr><td>hierarchical</td><td>階層構造で管理</td><td>大規模・複雑タスク</td></tr>
+                        <tr><td>dynamic selection</td><td>実行時に柔軟選択</td><td>無駄の削減</td></tr>
+                        <tr><td>committee / ensemble</td><td>投票・合議制</td><td>多視点のバランス</td></tr>
+                        <tr><td>fallback / cascading</td><td>段階的に強化</td><td>コスト最適化</td></tr>
+                        <tr><td>budgeted / cost-aware</td><td>制約内で選択</td><td>リソース制限下</td></tr>
+                        <tr><td>parallel + pruning</td><td>並列実行後に絞り込み</td><td>探索効率化</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- 終了スライド -->
+            <section style="text-align: center;">
+                <h2>ありがとうございました</h2>
+                <p>エージェント実行戦略の選択は、タスクの特性・規模・制約条件を考慮して決定しましょう</p>
+            </section>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            transition: 'slide',
+            transitionSpeed: 'default',
+            backgroundTransition: 'fade',
+            controls: true,
+            progress: true,
+            center: true,
+            touch: true,
+            loop: false,
+            keyboard: true
+        });
+    </script>
+</body>
+</html>
